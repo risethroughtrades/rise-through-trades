@@ -367,3 +367,342 @@ Damaged cylinders can cause severe injuries.</p>
 <li>Use compatible regulators and fittings.</li>
 <li>Keep oil and grease away from oxygen equipment.</li>
 <li>Use protective valve caps when required
+</li>
+</ul>
+
+<p>Never attempt to repair a damaged gas cylinder. Notify your instructor immediately.</p>
+
+</div>
+
+<div class="card">
+
+<h2>7. EMERGENCY PROCEDURES</h2>
+
+<h3>Fire</h3>
+<p>Stop working, alert others and evacuate if necessary. Only trained individuals should attempt to extinguish a small fire when it is safe to do so.</p>
+
+<h3>Electrical Shock</h3>
+<p>Do not touch someone who is still in contact with an electrical source. Disconnect power if safe and call emergency services.</p>
+
+<h3>Burns</h3>
+<p>Cool burns under clean, cool running water. Never apply ice directly. Seek medical attention for serious burns.</p>
+
+<h3>Hazardous Fumes</h3>
+<p>Stop welding and move to fresh air. Seek medical attention if symptoms occur. Never enter an unsafe atmosphere to rescue someone.</p>
+
+</div>
+
+<div class="card">
+
+<h2>8. HAZARD IDENTIFICATION CHALLENGE</h2>
+
+<p>You enter a welding shop and notice:</p>
+
+<ul>
+<li>A gas cylinder is unsecured.</li>
+<li>Flammable materials are near the welding table.</li>
+<li>A welding cable has damaged insulation.</li>
+<li>Someone is welding without proper ventilation.</li>
+</ul>
+
+<p>What should you do?</p>
+
+<button type="button" onclick="document.getElementById('hazardResult').textContent='Incorrect. Never ignore unsafe working conditions.'">
+Continue Working
+</button>
+
+<button type="button" onclick="document.getElementById('hazardResult').textContent='Correct! Stop work and notify your instructor.'">
+Stop and Report Hazards
+</button>
+
+<p id="hazardResult" aria-live="polite"></p>
+
+</div>
+
+<div class="card" id="quiz">
+
+<h2>MODULE 2 KNOWLEDGE EXAM</h2>
+
+<p>Answer all 10 questions.</p>
+<p>Passing score: 80%</p>
+<p>Reward: 150 Welding XP</p>
+<p>Achievement: Safety First</p>
+
+<form id="safetyExam">
+
+<div id="safetyQuestions"></div>
+
+<button type="submit">
+SUBMIT EXAM
+</button>
+
+</form>
+
+<p id="examResult" aria-live="polite"></p>
+
+<div id="moduleUnlock" hidden>
+
+<h2>MISSION COMPLETED!</h2>
+
+<h3>Achievement Unlocked: Safety First</h3>
+
+<p>MODULE 3 UNLOCKED</p>
+
+<p>Your next mission is coming in a future update.</p>
+
+</div>
+
+<a class="button" href="welding.html">
+Return to Welding Academy
+</a>
+
+<a class="button" href="academy.html">
+Student Dashboard
+</a>
+
+</div>
+
+<div class="card">
+
+<h2>THE PHOENIX PROMISE</h2>
+
+<p>A great tradesperson is not simply someone who knows how to work. A great tradesperson knows how to protect themselves and everyone around them.</p>
+
+<p>Work smart. Work safe. Rise above.</p>
+
+<p>Your circumstances don't define your future.</p>
+
+</div>
+
+</main>
+
+<footer>
+
+<h3>RISE THROUGH TRADES</h3>
+
+<p>Learn. Build. Rise.</p>
+
+<p>Educational coursework is not a professional welding certification.</p>
+
+</footer>
+
+<script>
+
+const safetyQuestions = [
+
+{
+q:"What protects your eyes from welding arc radiation?",
+a:["Regular sunglasses","Proper welding helmet","Baseball cap","No protection"],
+correct:1
+},
+
+{
+q:"What should you do with damaged welding cables?",
+a:["Ignore them","Continue welding","Stop and report the damage","Cover them with paper"],
+correct:2
+},
+
+{
+q:"Why is ventilation important?",
+a:["Controls exposure to hazardous fumes","Makes welding louder","Changes metal color","Increases sparks"],
+correct:0
+},
+
+{
+q:"What should be removed from a welding area?",
+a:["Safety equipment","Welding clamps","Safety signs","Flammable materials"],
+correct:3
+},
+
+{
+q:"How should gas cylinders be stored?",
+a:["Unsecured","Properly secured against falling","Near excessive heat","With damaged valves"],
+correct:1
+},
+
+{
+q:"What should you do if someone is receiving an electrical shock?",
+a:["Grab them immediately","Pour water on them","Disconnect power if safe and call for help","Ignore them"],
+correct:2
+},
+
+{
+q:"What type of clothing is appropriate for welding?",
+a:["Suitable flame-resistant clothing","Plastic clothing","Shorts","Loose synthetic clothing"],
+correct:0
+},
+
+{
+q:"What should beginners have before practical welding?",
+a:["Only a machine","No training","Only gloves","Proper training, PPE and qualified supervision"],
+correct:3
+},
+
+{
+q:"What should you do when you discover an unsafe condition?",
+a:["Keep working","Stop and report it","Hide it","Ignore it"],
+correct:1
+},
+
+{
+q:"What is the most important priority in a welding shop?",
+a:["Working faster","Making money","Safety","Finishing first"],
+correct:2
+}
+
+];
+
+const examContainer =
+document.getElementById("safetyQuestions");
+
+safetyQuestions.forEach((item,i)=>{
+
+const field =
+document.createElement("fieldset");
+
+field.className="question";
+field.style.marginBottom="20px";
+
+const legend =
+document.createElement("legend");
+
+legend.textContent=(i+1)+". "+item.q;
+
+field.appendChild(legend);
+
+item.a.forEach((answer,j)=>{
+
+const label =
+document.createElement("label");
+
+label.style.display="block";
+label.style.padding="12px";
+label.style.margin="8px 0";
+label.style.background="#303030";
+label.style.borderRadius="6px";
+
+const input =
+document.createElement("input");
+
+input.type="radio";
+input.name="safety"+i;
+input.value=j;
+input.required=true;
+
+label.appendChild(input);
+
+label.appendChild(
+document.createTextNode(" "+answer)
+);
+
+field.appendChild(label);
+
+});
+
+examContainer.appendChild(field);
+
+});
+
+const safetyKey="rtt_welding_module_2";
+
+function showSafetyCompleted(){
+
+document.getElementById(
+"moduleUnlock"
+).hidden=false;
+
+const bar=document.getElementById("progressBar");
+
+if(bar){
+bar.style.width="100%";
+}
+
+const status=document.getElementById("status");
+
+if(status){
+status.textContent="Mission Completed - 150 Welding XP Earned";
+}
+
+}
+
+try{
+
+if(localStorage.getItem(safetyKey)==="complete"){
+showSafetyCompleted();
+}
+
+}catch(error){
+console.log("Storage unavailable");
+}
+
+document.getElementById(
+"safetyExam"
+).addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let score=0;
+
+safetyQuestions.forEach((item,i)=>{
+
+const selected=document.querySelector(
+'input[name="safety'+i+'"]:checked'
+);
+
+if(selected && Number(selected.value)===item.correct){
+score++;
+}
+
+});
+
+const percent=score*10;
+
+const result=document.getElementById("examResult");
+
+if(percent>=80){
+
+result.style.color="#7CFC00";
+
+try{
+
+const alreadyCompleted=
+localStorage.getItem(safetyKey)==="complete";
+
+if(!alreadyCompleted){
+
+localStorage.setItem(safetyKey,"complete");
+
+result.textContent=
+"PASSED! Score: "+percent+"%. You earned 150 Welding XP.";
+
+}else{
+
+result.textContent=
+"PASSED! Score: "+percent+"%. Your XP was already awarded.";
+
+}
+
+showSafetyCompleted();
+
+}catch(error){
+
+result.textContent=
+"PASSED! Progress could not be saved.";
+
+}
+
+}else{
+
+result.style.color="#ff7777";
+
+result.textContent=
+"Score: "+percent+"%. Review the lesson and try again.";
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
