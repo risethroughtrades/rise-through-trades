@@ -21,14 +21,14 @@ body {
 header {
   background: #181818;
   text-align: center;
-  padding: 30px 15px;
+  padding: 25px 15px;
   border-bottom: 3px solid #d4af37;
 }
 
 header img {
-  width: 80%;
-  max-width: 250px;
-  height: auto;
+  width: 220px;
+  max-width: 85%;
+  border-radius: 12px;
 }
 
 h1, h2, h3 {
@@ -38,80 +38,139 @@ h1, h2, h3 {
 nav {
   background: #242424;
   padding: 15px;
-  text-align: center;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
 }
 
 nav a {
   color: #d4af37;
   text-decoration: none;
   font-weight: bold;
-  padding: 10px;
 }
 
-.hero {
-  padding: 40px 20px;
-  text-align: center;
-}
-
-.container {
+main {
   max-width: 1100px;
   margin: auto;
   padding: 20px;
 }
 
+.panel {
+  background: #1b1b1b;
+  border: 1px solid #665522;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.rank {
+  font-size: 30px;
+  font-weight: bold;
+  color: #d4af37;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(120px,1fr));
+  gap: 12px;
+}
+
+.stat {
+  background: #292929;
+  padding: 15px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.stat strong {
+  display: block;
+  color: #d4af37;
+  font-size: 26px;
+}
+
+.progress {
+  background: #383838;
+  height: 22px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  background: linear-gradient(90deg,#a67816,#ffd700);
+  height: 100%;
+  width: 0%;
+  transition: width 0.5s;
+}
+
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+  gap: 15px;
 }
 
 .card {
   background: #202020;
-  border: 1px solid #d4af37;
-  border-radius: 12px;
-  padding: 25px;
+  border: 1px solid #665522;
+  border-radius: 10px;
+  padding: 20px;
 }
 
 .icon {
-  font-size: 45px;
+  font-size: 40px;
 }
 
-.badge {
+button, .button {
   display: inline-block;
   background: #d4af37;
   color: #101010;
-  padding: 5px 12px;
-  border-radius: 5px;
-  font-weight: bold;
-}
-
-details {
-  margin-top: 15px;
-  padding: 12px;
-  background: #303030;
+  border: none;
   border-radius: 6px;
+  padding: 13px 18px;
+  font-size: 15px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+  margin: 5px 0;
 }
 
-summary {
-  color: #d4af37;
-  font-weight: bold;
-  cursor: pointer;
+button:disabled {
+  background: #444;
+  color: #ccc;
+  cursor: default;
+}
+
+.badge {
+  background: #292929;
+  padding: 15px;
+  margin: 8px 0;
+  border-radius: 8px;
+}
+
+.unlocked {
+  border: 2px solid #d4af37;
+  color: #ffd700;
+}
+
+.muted {
+  color: #bbb;
+  font-size: 14px;
 }
 
 footer {
   background: #181818;
-  text-align: center;
-  padding: 25px;
   border-top: 2px solid #d4af37;
+  padding: 25px;
+  text-align: center;
 }
 
-a {
-  color: #d4af37;
+label {
+  display: block;
+  padding: 8px 0;
 }
 
-.notice {
-  color: #cccccc;
-  font-size: 14px;
+html {
+  scroll-behavior: smooth;
 }
 </style>
 </head>
@@ -119,208 +178,427 @@ a {
 <body>
 
 <header>
-<img src="11C892A2-DABE-40A5-82AE-BD786C5EB141.png" alt="Rise Through Trades Logo">
-
-<h1>RISE THROUGH TRADES</h1>
-<p>Official Trade Academy</p>
+  <img src="11C892A2-DABE-40A5-82AE-BD786C5EB141.png" alt="Rise Through Trades Phoenix Logo">
+  <h1>RISE THROUGH TRADES</h1>
+  <p>Official Trade Academy</p>
+  <p>Your circumstances don't define your future.</p>
 </header>
 
 <nav>
-<a href="index.html">Home</a>
-<a href="#pathways">Explore Trades</a>
-<a href="#safety">Safety</a>
-<a href="#resources">Resources</a>
+  <a href="index.html">Home</a>
+  <a href="#dashboard">Dashboard</a>
+  <a href="#departments">Trades</a>
+  <a href="#challenges">Challenges</a>
+  <a href="#achievements">Achievements</a>
 </nav>
 
-<div class="hero">
-<h2>BUILD YOUR SKILLS. BUILD YOUR FUTURE.</h2>
+<main>
 
-<p>Your circumstances don't define your future.</p>
+<section class="panel" id="dashboard">
+  <h2>STUDENT DASHBOARD</h2>
+  <p>Welcome, future tradesperson.</p>
 
-<p>Explore skilled trades, discover your strengths, and begin preparing for a rewarding career.</p>
+  <p>YOUR CURRENT RANK</p>
+  <div class="rank" id="rank">Recruit</div>
 
-<span class="badge">FREE CAREER EXPLORATION</span>
-</div>
+  <div class="stats">
+    <div class="stat">
+      <strong id="xp">0</strong>
+      Total XP
+    </div>
 
-<main class="container">
+    <div class="stat">
+      <strong id="level">1</strong>
+      Rank Level
+    </div>
 
-<h2 id="pathways">Choose Your Career Path</h2>
+    <div class="stat">
+      <strong id="lessons">0</strong>
+      Lessons
+    </div>
+
+    <div class="stat">
+      <strong id="badgeCount">0</strong>
+      Achievements
+    </div>
+  </div>
+
+  <h3>Progress to Next Rank</h3>
+
+  <div class="progress">
+    <div class="progress-fill" id="progress"></div>
+  </div>
+
+  <p id="nextRank"></p>
+  <p class="muted" id="saveStatus">
+    Progress is saved on this device.
+  </p>
+</section>
+
+<section class="panel" id="challenges">
+  <h2>DAILY CHALLENGE</h2>
+  <h3>Build Your Future</h3>
+  <p>Identify one skilled trade you want to learn and write down three reasons why it interests you.</p>
+  <p>Reward: 50 XP</p>
+
+  <button id="dailyButton" onclick="dailyChallenge()">
+    Mark Challenge Complete
+  </button>
+</section>
+
+<section id="departments">
+
+<h2>ACADEMY DEPARTMENTS</h2>
 
 <div class="grid">
 
-<div class="card">
-<div class="icon">🔥</div>
-<h3>Welding & Metal Fabrication</h3>
-<p>Discover how metal is joined, shaped, repaired and transformed into useful products.</p>
-<details>
-<summary>Explore this trade</summary>
-<p>Learning topics:</p>
-<ul>
-<li>Welding safety</li>
-<li>Types of welding</li>
-<li>Metal identification</li>
-<li>Blueprint reading</li>
-<li>Measuring and fabrication</li>
-</ul>
-<p>Career possibilities: Welder, fabricator and pipe welder.</p>
-</details>
-</div>
+  <div class="card">
+    <div class="icon">🔥</div>
+    <h3>Welding & Fabrication</h3>
+    <p>Learn welding fundamentals, metal fabrication, equipment and safety.</p>
+    <button onclick="openWelding()">Enter Department</button>
+  </div>
 
-<div class="card">
-<div class="icon">🚗</div>
-<h3>Automotive Mechanics</h3>
-<p>Learn how vehicles operate and how technicians diagnose mechanical problems.</p>
-<details>
-<summary>Explore this trade</summary>
-<ul>
-<li>Hand tools</li>
-<li>Engine fundamentals</li>
-<li>Brake systems</li>
-<li>Vehicle electrical systems</li>
-<li>Preventive maintenance</li>
-</ul>
-<p>Career possibilities: Automotive technician and service technician.</p>
-</details>
-</div>
+  <div class="card">
+    <div class="icon">⚡</div>
+    <h3>Electrical</h3>
+    <p>Electrical theory, circuits and electrical safety.</p>
+    <button disabled>Coming Soon</button>
+  </div>
 
-<div class="card">
-<div class="icon">⚡</div>
-<h3>Electrical</h3>
-<p>Discover how electricity powers homes, businesses and industrial equipment.</p>
-<details>
-<summary>Explore this trade</summary>
-<ul>
-<li>Electrical safety</li>
-<li>Basic electrical theory</li>
-<li>Circuits</li>
-<li>Electrical tools</li>
-<li>Reading electrical diagrams</li>
-</ul>
-<p>Career possibilities: Electrician and electrical technician.</p>
-</details>
-</div>
+  <div class="card">
+    <div class="icon">🔧</div>
+    <h3>Automotive</h3>
+    <p>Engines, diagnostics and vehicle maintenance.</p>
+    <button disabled>Coming Soon</button>
+  </div>
 
-<div class="card">
-<div class="icon">🔧</div>
-<h3>Plumbing</h3>
-<p>Explore water supply, drainage and plumbing systems.</p>
-<details>
-<summary>Explore this trade</summary>
-<ul>
-<li>Plumbing tools</li>
-<li>Pipe materials</li>
-<li>Water systems</li>
-<li>Drainage fundamentals</li>
-<li>Reading plumbing plans</li>
-</ul>
-<p>Career possibilities: Plumber and pipefitter.</p>
-</details>
-</div>
+  <div class="card">
+    <div class="icon">🪚</div>
+    <h3>Carpentry</h3>
+    <p>Woodworking, measuring and construction.</p>
+    <button disabled>Coming Soon</button>
+  </div>
 
-<div class="card">
-<div class="icon">🔨</div>
-<h3>Carpentry</h3>
-<p>Discover how wood and other materials are used to construct buildings and furniture.</p>
-<details>
-<summary>Explore this trade</summary>
-<ul>
-<li>Measuring</li>
-<li>Wood identification</li>
-<li>Hand tools</li>
-<li>Framing fundamentals</li>
-<li>Blueprint reading</li>
-</ul>
-<p>Career possibilities: Carpenter and cabinetmaker.</p>
-</details>
-</div>
+  <div class="card">
+    <div class="icon">🚰</div>
+    <h3>Plumbing</h3>
+    <p>Water systems, pipes and plumbing fundamentals.</p>
+    <button disabled>Coming Soon</button>
+  </div>
 
-<div class="card">
-<div class="icon">❄️</div>
-<h3>HVAC</h3>
-<p>Learn about heating, ventilation and air conditioning systems.</p>
-<details>
-<summary>Explore this trade</summary>
-<ul>
-<li>HVAC safety</li>
-<li>Heating fundamentals</li>
-<li>Cooling fundamentals</li>
-<li>Airflow</li>
-<li>System maintenance</li>
-</ul>
-<p>Career possibilities: HVAC installer and service technician.</p>
-</details>
-</div>
+  <div class="card">
+    <div class="icon">❄️</div>
+    <h3>HVAC</h3>
+    <p>Heating, ventilation and air conditioning.</p>
+    <button disabled>Coming Soon</button>
+  </div>
 
-<div class="card">
-<div class="icon">🏗️</div>
-<h3>Construction</h3>
-<p>Explore the skills required to build homes, businesses and infrastructure.</p>
-<details>
-<summary>Explore this trade</summary>
-<ul>
-<li>Construction safety</li>
-<li>Construction materials</li>
-<li>Measuring and layout</li>
-<li>Blueprint reading</li>
-<li>Project planning</li>
-</ul>
-<p>Career possibilities: Construction worker and site supervisor.</p>
-</details>
-</div>
+  <div class="card">
+    <div class="icon">🏭</div>
+    <h3>Manufacturing</h3>
+    <p>Industrial equipment and production technology.</p>
+    <button disabled>Coming Soon</button>
+  </div>
 
-<div class="card">
-<div class="icon">🚜</div>
-<h3>Diesel & Heavy Equipment</h3>
-<p>Discover the machinery that powers transportation, farming and construction.</p>
-<details>
-<summary>Explore this trade</summary>
-<ul>
-<li>Diesel engine fundamentals</li>
-<li>Hydraulic systems</li>
-<li>Equipment safety</li>
-<li>Preventive maintenance</li>
-<li>Mechanical diagnostics</li>
-</ul>
-<p>Career possibilities: Diesel technician and heavy equipment mechanic.</p>
-</details>
-</div>
+  <div class="card">
+    <div class="icon">📐</div>
+    <h3>Engineering & CAD</h3>
+    <p>Blueprint reading, drafting and computer-aided design.</p>
+    <button disabled>Coming Soon</button>
+  </div>
+
+  <div class="card">
+    <div class="icon">🦺</div>
+    <h3>Workplace Safety</h3>
+    <p>Protective equipment and hazard awareness.</p>
+    <button disabled>Coming Soon</button>
+  </div>
+
+  <div class="card">
+    <div class="icon">💼</div>
+    <h3>Business & Entrepreneurship</h3>
+    <p>Learn budgeting, business planning and entrepreneurship.</p>
+    <button disabled>Coming Soon</button>
+  </div>
 
 </div>
-
-<section id="safety">
-<h2>Safety Comes First</h2>
-<p>All students should learn workplace safety before attempting hands-on trade activities.</p>
-
-<p>Minors must follow applicable age restrictions and receive appropriate adult supervision and qualified instruction.</p>
-
-<p>This website provides introductory education, not professional certification or authorization to operate hazardous equipment.</p>
 </section>
 
-<section id="resources">
-<h2>Free Career Resources</h2>
+<section class="panel" id="welding" hidden>
 
-<p><a href="https://www.apprenticeship.gov/">Apprenticeship.gov</a></p>
+  <h2>WELDING & FABRICATION</h2>
+  <h3>Module 1 — Introduction to Welding</h3>
 
-<p><a href="https://www.careeronestop.org/">CareerOneStop</a></p>
+  <p>Welding is a process used to join materials, commonly metals, through heat, pressure or a combination of both.</p>
 
-<p><a href="https://www.bls.gov/ooh/">Occupational Outlook Handbook</a></p>
+  <h3>Common Welding Processes</h3>
 
-<p><a href="https://www.osha.gov/">Workplace Safety Resources</a></p>
+  <ul>
+    <li>MIG — Gas Metal Arc Welding</li>
+    <li>TIG — Gas Tungsten Arc Welding</li>
+    <li>Stick — Shielded Metal Arc Welding</li>
+    <li>Flux Core — Flux Cored Arc Welding</li>
+  </ul>
+
+  <h3>Essential Safety Equipment</h3>
+
+  <ul>
+    <li>Properly rated welding helmet</li>
+    <li>Welding gloves</li>
+    <li>Flame-resistant clothing</li>
+    <li>Safety glasses</li>
+    <li>Protective footwear</li>
+    <li>Appropriate ventilation and fume controls</li>
+  </ul>
+
+  <p class="muted">
+    This introductory lesson is educational only.
+    Hands-on welding requires appropriate training,
+    supervision and a safe workspace.
+  </p>
+
+  <h3>Knowledge Check</h3>
+
+  <p>Which equipment protects your eyes and face from the welding arc?</p>
+
+  <label>
+    <input type="radio" name="answer" value="a">
+    Baseball cap
+  </label>
+
+  <label>
+    <input type="radio" name="answer" value="b">
+    Properly rated welding helmet
+  </label>
+
+  <label>
+    <input type="radio" name="answer" value="c">
+    Regular sunglasses
+  </label>
+
+  <button id="lessonButton" onclick="completeLesson()">
+    Submit Answer — 100 XP
+  </button>
+
+  <p id="quizResult" role="status"></p>
+
 </section>
 
-<h2>Everyone Deserves an Opportunity</h2>
+<section class="panel" id="achievements">
 
-<p>Rise Through Trades is being developed to help young people discover meaningful career opportunities, with special attention to those facing financial hardship and limited access to education.</p>
+  <h2>ACHIEVEMENT COLLECTION</h2>
 
-<p class="notice">Our academy is under development. Full courses, mentorship and career assistance are planned for future releases.</p>
+  <div class="badge" id="badge1">
+    🔒 First Steps — Earn your first XP
+  </div>
+
+  <div class="badge" id="badge2">
+    🔒 Dedicated Student — Complete your first lesson
+  </div>
+
+  <div class="badge" id="badge3">
+    🔒 Apprentice — Earn 250 XP
+  </div>
+
+  <div class="badge" id="badge4">
+    🔒 Rising Phoenix — Earn 1,000 XP
+  </div>
+
+  <div class="badge" id="badge5">
+    🔒 Academy Legend — Earn 20,000 XP
+  </div>
+
+</section>
+
+<section class="panel">
+
+  <h2>ACADEMY RANKS</h2>
+
+  <p>Level 1 — Recruit: 0 XP</p>
+  <p>Level 2 — Apprentice: 250 XP</p>
+  <p>Level 3 — Skilled Apprentice: 750 XP</p>
+  <p>Level 4 — Trade Trainee: 1,500 XP</p>
+  <p>Level 5 — Advanced Trainee: 3,000 XP</p>
+  <p>Level 6 — Trade Scholar: 5,000 XP</p>
+  <p>Level 7 — Elite Scholar: 10,000 XP</p>
+  <p>Level 8 — Academy Graduate: 20,000 XP</p>
+
+  <p class="muted">
+    Academy ranks represent educational progress,
+    not professional licenses or accredited qualifications.
+  </p>
+
+</section>
 
 </main>
 
 <footer>
-<h3>RISE THROUGH TRADES</h3>
-<p>Your circumstances don't define your future.</p>
-<a href="index.html">Return to Homepage</a>
+  <h3>RISE THROUGH TRADES</h3>
+  <p>Learn a Trade. Build a Future. Rise Above.</p>
+  <p>Free education. Opportunity for everyone.</p>
 </footer>
+
+<script>
+
+const ranks = [
+  {name:"Recruit",xp:0},
+  {name:"Apprentice",xp:250},
+  {name:"Skilled Apprentice",xp:750},
+  {name:"Trade Trainee",xp:1500},
+  {name:"Advanced Trainee",xp:3000},
+  {name:"Trade Scholar",xp:5000},
+  {name:"Elite Scholar",xp:10000},
+  {name:"Academy Graduate",xp:20000}
+];
+
+let student = {
+  xp:0,
+  lessons:0,
+  daily:"",
+  welding1:false
+};
+
+try {
+  const saved = JSON.parse(localStorage.getItem("rttStudentV1"));
+  if(saved && typeof saved === "object"){
+    student = {...student,...saved};
+  }
+} catch(error){
+  document.getElementById("saveStatus").textContent =
+    "Saved progress could not be loaded.";
+}
+
+function today(){
+  const d = new Date();
+  return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+}
+
+function save(){
+  try {
+    localStorage.setItem("rttStudentV1",JSON.stringify(student));
+  } catch(error){
+    document.getElementById("saveStatus").textContent =
+      "Progress could not be saved on this device.";
+  }
+  update();
+}
+
+function update(){
+
+  let current = 0;
+
+  for(let i=0;i<ranks.length;i++){
+    if(student.xp >= ranks[i].xp){
+      current=i;
+    }
+  }
+
+  document.getElementById("xp").textContent=student.xp;
+  document.getElementById("rank").textContent=ranks[current].name;
+  document.getElementById("level").textContent=current+1;
+  document.getElementById("lessons").textContent=student.lessons;
+
+  if(current < ranks.length-1){
+
+    const next=ranks[current+1];
+    const base=ranks[current].xp;
+
+    const percent=((student.xp-base)/(next.xp-base))*100;
+
+    document.getElementById("progress").style.width=percent+"%";
+
+    document.getElementById("nextRank").textContent=
+      (next.xp-student.xp)+" XP until "+next.name;
+
+  } else {
+
+    document.getElementById("progress").style.width="100%";
+    document.getElementById("nextRank").textContent="Maximum Rank Achieved";
+
+  }
+
+  let badges=0;
+
+  const achievements=[
+    ["badge1",student.xp>0,"First Steps"],
+    ["badge2",student.lessons>0,"Dedicated Student"],
+    ["badge3",student.xp>=250,"Apprentice"],
+    ["badge4",student.xp>=1000,"Rising Phoenix"],
+    ["badge5",student.xp>=20000,"Academy Legend"]
+  ];
+
+  achievements.forEach(function(item){
+
+    if(item[1]){
+      badges++;
+      const badge=document.getElementById(item[0]);
+      badge.classList.add("unlocked");
+      badge.textContent="🏆 "+item[2]+" — Unlocked";
+    }
+
+  });
+
+  document.getElementById("badgeCount").textContent=badges;
+
+  if(student.daily===today()){
+    document.getElementById("dailyButton").disabled=true;
+    document.getElementById("dailyButton").textContent="Completed Today";
+  }
+
+  if(student.welding1){
+    document.getElementById("lessonButton").disabled=true;
+    document.getElementById("lessonButton").textContent="Lesson Completed";
+  }
+
+}
+
+function dailyChallenge(){
+
+  if(student.daily===today()) return;
+
+  student.daily=today();
+  student.xp+=50;
+  save();
+
+}
+
+function openWelding(){
+
+  document.getElementById("welding").hidden=false;
+  document.getElementById("welding").scrollIntoView({behavior:"smooth"});
+
+}
+
+function completeLesson(){
+
+  if(student.welding1) return;
+
+  const answer=document.querySelector('input[name="answer"]:checked');
+
+  if(!answer){
+    document.getElementById("quizResult").textContent="Please select an answer.";
+    return;
+  }
+
+  if(answer.value!=="b"){
+    document.getElementById("quizResult").textContent="Not quite. Review the lesson and try again.";
+    return;
+  }
+
+  student.welding1=true;
+  student.lessons+=1;
+  student.xp+=100;
+
+  document.getElementById("quizResult").textContent="Correct! You earned 100 XP.";
+
+  save();
+
+}
+
+update();
+
+</script>
 
 </body>
 </html>
