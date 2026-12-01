@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welding Safety | Rise Through Trades</title>
+
+<style>
+* {box-sizing:border-box;}
+body {
+ margin:0;
+ background:#101010;
+ color:#f5f5f5;
+ font-family:Arial,sans-serif;
+ line-height:1.7;
+}
+header,footer {
+ background:#181818;
+ text-align:center;
+ padding:25px 15px;
+ border-bottom:3px solid #d4af37;
+}
+header img {
+ width:180px;
+ max-width:80%;
+}
+h1,h2,h3 {color:#d4af37;}
+nav {
+ background:#242424;
+ padding:15px;
+ text-align:center;
+}
+nav a {
+ color:#d4af37;
+ display:inline-block;
+ margin:8px;
+ font-weight:bold;
+ text-decoration:none;
+}
+main {
+ max-width:900px;
+ margin:auto;
+ padding:20px;
+}
+.card {
+ background:#1b1b1b;
+ border:1px solid #806b24;
+ border-radius:12px;
+ padding:20px;
+ margin-bottom:20px;
+}
+.warning {
+ background:#302518;
+ border-left:5px solid orange;
+ padding:15px;
+ margin:15px 0;
+}
+button,.button {
+ display:inline-block;
+ background:#d4af37;
+ color:#101010;
+ border:0;
+ border-radius:7px;
+ padding:14px 20px;
+ font-size:16px;
+ font-weight:bold;
+ text-decoration:none;
+ cursor:pointer;
+ margin:8px 0;
+}
+label {
+ display:block;
+ background:#303030;
+ padding:12px;
+ margin:8px 0;
+ border-radius:7px;
+ cursor:pointer;
+}
+fieldset {
+ min-width:0;
+ border:1px solid #555;
+ border-radius:8px;
+ margin:20px 0;
+ padding:15px;
+}
+.progress {
+ height:22px;
+ background:#353535;
+ border-radius:20px;
+ overflow:hidden;
+}
+#progressBar {
+ width:0%;
+ height:100%;
+ background:linear-gradient(90deg,#a87916,#ffd700);
+}
+#result,#hazardResult {
+ font-weight:bold;
+ padding:12px 0;
+}
+svg {
+ width:100%;
+ max-width:400px;
+ display:block;
+ margin:auto;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<img src="11C892A2-DABE-40A5-82AE-BD786C5EB141.png" alt="Rise Through Trades Logo">
+<h1>WELDING MODULE 2</h1>
+<h2>Welding Safety & PPE</h2>
+<p>Tier I — Foundations</p>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="academy.html">Dashboard</a>
+<a href="welding.html">Welding Academy</a>
+<a href="#quiz">Take Exam</a>
+</nav>
+
+<main>
+
+<div class="card">
+<h2>YOUR NEXT MISSION</h2>
+<p>Difficulty: Beginner</p>
+<p>Estimated time: 30–45 minutes</p>
+<p>Equipment required: None</p>
+<p>Reward: 150 XP</p>
+<p>Achievement: Safety First</p>
+<p>Passing score: 80%</p>
+
+<div class="progress">
+<div id="progressBar"></div>
+</div>
+
+<p id="status">Mission Not Completed</p>
+</div>
+
+<div class="card" id="locked" hidden>
+<h2>🔒 MODULE LOCKED</h2>
+<p>Complete Module 1 before beginning this mission.</p>
+<a class="button" href="welding-module-1.html">
+Complete Module 1
+</a>
+</div>
+
+<div id="training">
+
+<div class="card">
+<h2>LESSON OBJECTIVES</h2>
+<ul>
+<li>Identify essential protective equipment.</li>
+<li>Recognize common welding hazards.</li>
+<li>Understand fire prevention.</li>
+<li>Understand electrical safety.</li>
+<li>Recognize hazardous fumes and gases.</li>
+<li>Understand basic emergency procedures.</li>
+</ul>
+
+<div class="warning">
+This lesson teaches safety awareness.
+It does not authorize independent welding.
+Practical training requires qualified supervision.
+</div>
+</div>
+
+<div class="card">
+<h2>1. PERSONAL PROTECTIVE EQUIPMENT</h2>
+
+<p>PPE stands for Personal Protective Equipment.
+It helps reduce exposure to workplace hazards.</p>
+
+<svg viewBox="0 0 340 400" role="img"
+aria-label="Diagram of welding protective equipment">
+
+<rect x="132" y="20" width="76" height="85"
+rx="15" fill="#555" stroke="#d4af37"/>
+
+<rect x="145" y="43" width="50" height="25"
+fill="#111" stroke="#ffd700"/>
+
+<rect x="115" y="110" width="110" height="140"
+rx="12" fill="#795438"/>
+
+<rect x="75" y="115" width="35" height="125"
+rx="10" fill="#795438"/>
+
+<rect x="230" y="115" width="35" height="125"
+rx="10" fill="#795438"/>
+
+<rect x="72" y="230" width="40" height="48"
+rx="10" fill="#b78a45"/>
+
+<rect x="228" y="230" width="40" height="48"
+rx="10" fill="#b78a45"/>
+
+<rect x="120" y="250" width="45" height="105"
+fill="#555"/>
+
+<rect x="175" y="250" width="45" height="105"
+fill="#555"/>
+
+<rect x="110" y="350" width="55" height="30"
+rx="6" fill="#333" stroke="#d4af37"/>
+
+<rect x="175" y="350" width="55" height="30"
+rx="6" fill="#333" stroke="#d4af37"/>
+
+<g fill="#ffd700" font-size="12">
+<text x="5" y="45">Helmet</text>
+<text x="235" y="95">Eye protection</text>
+<text x="5" y="150">FR clothing</text>
+<text x="5" y="260">Gloves</text>
+<text x="235" y="310">Work pants</text>
+<text x="5" y="375">Safety boots</text>
+</g>
+
+<g stroke="#ffd700" stroke-width="1.5">
+<line x1="55" y1="42" x2="132" y2="42"/>
+<line x1="235" y1="90" x2="195" y2="55"/>
+<line x1="65" y1="146" x2="115" y2="146"/>
+<line x1="50" y1="255" x2="72" y2="255"/>
+<line x1="235" y1="305" x2="220" y2="305"/>
+<line x1="80" y1="370" x2="110" y2="370"/>
+</g>
+</svg>
+
+<h3>Welding Helmet</h3>
+<p>Protects the eyes and face from arc radiation
+and sparks. Select the correct filter shade
+for the process and welding current.</p>
+
+<h3>Safety Glasses</h3>
+<p>Wear appropriate safety glasses with side
+protection underneath the welding helmet.</p>
+
+<h3>Welding Gloves</h3>
+<p>Suitable dry welding gloves help protect
+against heat, sparks and electrical hazards.</p>
+
+<h3>Flame-Resistant Clothing</h3>
+<p>Wear suitable flame-resistant clothing that
+covers exposed skin. Avoid clothing that can
+melt or easily ignite.</p>
+
+<h3>Safety Footwear</h3>
+<p>Wear appropriate protective work boots.
+Keep sparks from entering footwear.</p>
+
+<h3>Hearing Protection</h3>
+<p>Use suitable hearing protection when
+exposed to hazardous noise.</p>
+
+<h3>Respiratory Protection</h3>
+<p>Respirator selection depends on the hazards.
+Respirators require proper selection, training
+and applicable fit testing.</p>
+
+<details>
+<summary>Why are ordinary sunglasses unsafe?</summary>
+<p>They do not provide the required protection
+against welding arc radiation.</p>
+</details>
+</div>
+
+<div class="card">
+<h2>2. ARC RADIATION</h2>
+
+<p>A welding arc produces intense visible light,
+ultraviolet radiation and infrared radiation.</p>
+
+<p>Exposure can cause skin burns and serious
+eye injuries, including arc eye.</p>
+
+<p>Protect nearby people using appropriate
+welding screens and restricted access.</p>
+
+<div class="warning">
+Never look directly at a welding arc without
+proper welding eye protection.
+</div>
+</div>
+
+<div class="card">
+<h2>3. FIRE PREVENTION</h2>
+
+<p>Welding sparks and hot metal can ignite
+combustible materials.</p>
+
+<h3>Before Hot Work</h3>
+<ul>
+<li>Inspect the work area.</li>
+<li>Remove or properly protect combustible materials.</li>
+<li>Check surrounding and hidden spaces.</li>
+<li>Ensure suitable fire extinguishing equipment is available.</li>
+<li>Follow required hot-work permits and fire-watch procedures.</li>
+</ul>
+
+<p>Combustibles should generally be moved at
+least 35 feet from hot work where applicable.
+Additional precautions may be required.</p>
+
+<div class="warning">
+Never weld an unknown container, fuel tank
+or pressurized vessel.
+</div>
+</div>
+
+<div class="card">
+<h2>4. ELECTRICAL SAFETY</h2>
+
+<p>Arc welding equipment uses electrical energy
+that can cause fatal electric shock.</p>
+
+<ul>
+<li>Inspect cables and connections.</li>
+<li>Keep gloves and clothing dry.</li>
+<li>Do not use damaged equipment.</li>
+<li>Avoid wet working conditions.</li>
+<li>Do not touch live electrical parts.</li>
+<li>Follow manufacturer instructions.</li>
+</ul>
+
+<p>Electrical repairs must be performed
+by appropriately qualified personnel.</p>
+</div>
+
+<div class="card">
+<h2>5. FUMES AND VENTILATION</h2>
+
+<p>Welding can produce hazardous airborne
+particles and gases.</p>
+
+<p>The hazards depend on the base metal,
+coatings, filler material and welding process.</p>
+
+<h3>Important Controls</h3>
+<ul>
+<li>Identify materials before welding.</li>
+<li>Review applicable safety data sheets.</li>
+<li>Use suitable local exhaust ventilation.</li>
+<li>Keep your head away from the fume plume.</li>
+<li>Use required respiratory protection.</li>
+</ul>
+
+<div class="warning">
+Never weld unknown coated materials.
+Confined-space welding requires specialized
+training and safety procedures.
+</div>
+</div>
+
+<div class="card">
+<h2>6. COMPRESSED GAS CYLINDERS</h2>
+
+<p>Gas cylinders contain gases under high pressure.
+Damaged cylinders can cause severe injuries.</p>
+
+<ul>
+<li>Secure cylinders against falling.</li>
+<li>Protect cylinders from heat and damage.</li>
+<li>Use compatible regulators and fittings.</li>
+<li>Keep oil and grease away from oxygen equipment.</li>
+<li>Use protective valve caps when required
